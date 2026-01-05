@@ -1,0 +1,19 @@
+{
+  "name": "pdfixly",
+  "version": "1.0.0",
+  "author": "Anthony Gunardi",
+  "private": true,
+  "description": "Root package for PDFixly to manage both client and server",
+  "scripts": {
+    "install:all": "concurrently \"npm install --prefix server\" \"npm install --prefix client\"",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "concurrently \"npm start --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm test --prefix server -- --coverage && npm test --prefix client -- --coverage"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@vitejs/plugin-rsc": "^0.5.9"
+  }
+}
